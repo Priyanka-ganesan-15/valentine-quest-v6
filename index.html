@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine Quest</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar" aria-label="Progress and controls">
+    <div class="brand">
+      <span class="brand-title">Valentine Quest</span>
+      <span id="progress-label" class="progress-label">Stage 1 of 9</span>
+    </div>
+    <div class="topbar-controls">
+      <label class="toggle" aria-label="Toggle fireflies">
+        <input id="fireflies-toggle" type="checkbox" />
+        <span>Fireflies</span>
+      </label>
+      <button id="reset-all" class="btn btn-ghost" aria-label="Reset everything">Reset everything</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="intro" class="chapter" data-step="1">
+      <div class="chapter-inner">
+        <div class="chapter-header">
+          <p class="eyebrow">A Dark-Romantic Journey</p>
+          <h1>Valentine Quest</h1>
+          <p class="subtitle">A adventure in love, designed for <span id="his-name">Prachu</span>.</p>
+        </div>
+        <div class="hero-card">
+          <p>Every chapter unlocks the next. Solve, play, and build our perfect V-day.</p>
+          <button class="btn btn-primary" id="start-quest" aria-label="Start the quest">Begin the quest</button>
+        </div>
+        <div class="lounge-card intro-music">
+          <h3>Music Player</h3>
+          <div class="music-player">
+            <button id="music-play" class="btn btn-primary" aria-label="Play music">Play</button>
+            <button id="music-pause" class="btn btn-ghost" aria-label="Pause music">Pause</button>
+            <div id="yt-container" class="yt-container" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+      <div class="lock-overlay" aria-hidden="true">
+        <div class="lock-card">Locked — finish previous quest</div>
+      </div>
+    </section>
+
+    <section id="quest1" class="chapter" data-step="2">
+      <div class="chapter-inner">
+        <div class="chapter-header">
+          <p class="eyebrow">Quest 1</p>
+          <h2>How well do you know me?</h2>
+          <p class="subtitle">Score at least 4 out of 5 to continue.</p>
+        </div>
+        <div id="quiz-container" class="quiz"></div>
+        <div id="quiz-actions" class="quiz-actions"></div>
+        <div id="quiz-result" class="quiz-result" aria-live="polite"></div>
+      </div>
+      <div class="lock-overlay" aria-hidden="true">
+        <div class="lock-card">Locked — finish previous quest</div>
+      </div>
+    </section>
+
+    <section id="quest2" class="chapter" data-step="3">
+      <div class="chapter-inner">
+        <div class="chapter-header">
+          <p class="eyebrow">Quest 2</p>
+          <h2>Wordle Challenge</h2>
+          <p class="subtitle">Solve 2 of 3 wordles. 6 attempts each.</p>
+        </div>
+        <div class="wordle-controls">
+          <button id="reset-wordle" class="btn btn-ghost" aria-label="Reset active wordle">Reset active wordle</button>
+          <button id="reset-all-wordles" class="btn btn-ghost" aria-label="Reset all wordles">Reset all wordles</button>
+          <div id="wordle-progress" class="wordle-progress" aria-live="polite">Solved 0 / 3</div>
+        </div>
+        <div id="wordle-boards" class="wordle-boards" role="group" aria-label="Wordle boards"></div>
+        <div id="wordle-keyboard" class="wordle-keyboard" aria-label="On-screen keyboard"></div>
+        <div id="wordle-status" class="wordle-status" aria-live="polite"></div>
+      </div>
+      <div class="lock-overlay" aria-hidden="true">
+        <div class="lock-card">Locked — finish previous quest</div>
+      </div>
+    </section>
+
+    <section id="build" class="chapter" data-step="4">
+      <div class="chapter-inner">
+        <div class="chapter-header">
+          <p class="eyebrow">Build Your Valentine’s Day</p>
+          <h2>Build Our Valentine’s Day</h2>
+          <p class="subtitle">Pick a path, then lock in our date.</p>
+        </div>
+        <div class="planner">
+          <div class="planner-options">
+            <div class="planner-group" data-group="breakfast">
+              <h3>Breakfast</h3>
+              <button class="option-card" data-value="Breakfast in bed">Breakfast in bed</button>
+              <button class="option-card" data-value="Cafe pastries">Cafe pastries</button>
+            </div>
+            <div class="planner-group" data-group="mid">
+              <h3>Mid-afternoon</h3>
+              <button class="option-card" data-value="Pike Place Market">Pike Place Market</button>
+              <button class="option-card" data-value="Park hopping + cute picnic (Panera food)">Park hopping + cute picnic (Panera food)</button>
+            </div>
+            <div class="planner-group" data-group="evening">
+              <h3>Evening</h3>
+              <button class="option-card" data-value="Ferry to Bainbridge">Ferry to Bainbridge</button>
+              <button class="option-card" data-value="Explore the Seattle seafront">Explore the Seattle seafront</button>
+            </div>
+            <div class="planner-group" data-group="night">
+              <h3>Night</h3>
+              <button class="option-card" data-value="Fancy dinner">Fancy dinner</button>
+              <button class="option-card" data-value="Movie night at home">Movie night at home</button>
+            </div>
+            <div class="planner-group" data-group="bonus">
+              <h3>Top or bottom?</h3>
+              <button class="option-card" data-value="Top">Top</button>
+              <button class="option-card" data-value="Bottom">Bottom</button>
+            </div>
+          </div>
+          <div class="planner-summary">
+            <h3>Timeline</h3>
+            <ul id="timeline" class="timeline"></ul>
+            <div class="chemistry">
+              <div class="chemistry-label">Chemistry meter</div>
+              <div class="chemistry-bar"><span id="chemistry-fill"></span></div>
+            </div>
+            <button id="lock-date" class="btn btn-primary" aria-label="Lock in our date">Lock in our date</button>
+            <div id="planner-status" class="planner-status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+      <div class="lock-overlay" aria-hidden="true">
+        <div class="lock-card">Locked — finish previous quest</div>
+      </div>
+    </section>
+
+    <section id="puzzle" class="chapter" data-step="5">
+      <div class="chapter-inner">
+        <div class="chapter-header">
+          <p class="eyebrow">Quest 3</p>
+          <h2>Photo Puzzle</h2>
+          <p class="subtitle">Complete the 30-piece puzzle to unlock side quests.</p>
+        </div>
+        <div class="puzzle-controls">
+          <button id="shuffle-puzzle" class="btn btn-ghost" aria-label="Shuffle puzzle">Shuffle</button>
+          <button id="reset-puzzle" class="btn btn-ghost" aria-label="Reset puzzle">Reset puzzle</button>
+          <button id="solve-puzzle" class="btn btn-ghost" aria-label="Auto solve puzzle">Auto solve</button>
+          <div id="puzzle-status" class="puzzle-status" aria-live="polite"></div>
+        </div>
+        <div class="puzzle-area">
+          <div id="puzzle-board" class="puzzle-board" aria-label="Puzzle board"></div>
+          <div id="puzzle-tray" class="puzzle-tray" aria-label="Puzzle pieces tray"></div>
+        </div>
+      </div>
+      <div class="lock-overlay" aria-hidden="true">
+        <div class="lock-card">Locked — finish previous quest</div>
+      </div>
+    </section>
+
+    <section id="sidequests" class="chapter" data-step="6">
+      <div class="chapter-inner">
+        <div class="chapter-header">
+          <p class="eyebrow">Bonus Side Quests</p>
+          <h2>Bonus Side Quests</h2>
+          <p class="subtitle">Complete all 3 mini-games to unlock the Romance Lounge.</p>
+        </div>
+        <div id="sidequest-progress" class="sidequest-progress">Progress 0 / 3</div>
+        <div class="sidequest-grid">
+          <div class="sidequest-card">
+            <h3>Steal a Kiss</h3>
+            <p>Tap the hearts and lips in 15 seconds.</p>
+            <div id="kiss-area" class="play-area" aria-label="Steal a kiss play area"></div>
+            <div class="sidequest-actions">
+              <button id="kiss-start" class="btn btn-primary" aria-label="Start Steal a Kiss">Start</button>
+              <div id="kiss-status" class="sidequest-status" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="sidequest-card">
+            <h3>Rose Collector</h3>
+            <p>Catch 10 roses before they fall.</p>
+            <div id="rose-area" class="play-area" aria-label="Rose collector play area"></div>
+            <div class="sidequest-actions">
+              <button id="rose-start" class="btn btn-primary" aria-label="Start Rose Collector">Start</button>
+              <div id="rose-status" class="sidequest-status" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="sidequest-card">
+            <h3>Heartbeat Sync</h3>
+            <p>Tap in rhythm with the heart pulse for 12 seconds.</p>
+            <div id="beat-area" class="beat-area" aria-label="Heartbeat sync area">
+              <div id="beat-heart" class="beat-heart" aria-hidden="true"></div>
+            </div>
+            <div class="sidequest-actions">
+              <button id="beat-start" class="btn btn-primary" aria-label="Start Heartbeat Sync">Start</button>
+              <div id="beat-status" class="sidequest-status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lock-overlay" aria-hidden="true">
+        <div class="lock-card">Locked — finish previous quest</div>
+      </div>
+    </section>
+
+    <section id="lounge" class="chapter" data-step="7">
+      <div class="chapter-inner">
+        <div class="chapter-header">
+          <p class="eyebrow">Romance Lounge</p>
+          <h2>Romance Lounge</h2>
+          <p class="subtitle">Stay awhile — every detail is here.</p>
+        </div>
+
+        <div class="lounge-grid">
+          <div class="lounge-card">
+            <h3>Reasons I Love You</h3>
+            <div class="reasons-actions">
+              <input id="reason-input" type="text" placeholder="Add your own reason" aria-label="Add your own reason" />
+              <button id="add-reason" class="btn btn-ghost" aria-label="Add reason">Add</button>
+              <button id="shuffle-reasons" class="btn btn-ghost" aria-label="Shuffle reasons">Shuffle</button>
+              <button id="reveal-reasons" class="btn btn-ghost" aria-label="Reveal all reasons">Reveal all</button>
+            </div>
+            <div id="reasons-wall" class="reasons-wall" aria-live="polite"></div>
+          </div>
+
+          <div class="lounge-card">
+            <h3>Polaroid Wall</h3>
+            <div id="polaroid-wall" class="polaroid-wall"></div>
+          </div>
+
+          <div class="lounge-card">
+            <h3>Love Note</h3>
+            <button id="open-note" class="btn btn-primary" aria-label="Open love note">Open the envelope</button>
+          </div>
+
+          <div class="lounge-card">
+            <h3>Moon on March 5, 2026</h3>
+            <div class="moon-card">
+              <div class="moon-visual" aria-hidden="true"></div>
+              <div class="moon-info">
+                <div id="moon-phase">Waning Gibbous</div>
+                <div id="moon-illumination">Illumination: 96%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lock-overlay" aria-hidden="true">
+        <div class="lock-card">Locked — finish previous quest</div>
+      </div>
+    </section>
+
+    <section id="final" class="chapter" data-step="8">
+      <div class="chapter-inner">
+        <div class="chapter-header">
+          <p class="eyebrow">Final Reveal</p>
+          <h2>Will you be my Valentine?</h2>
+          <p class="subtitle">Choose wisely, my love.</p>
+        </div>
+        <div class="final-actions">
+          <button id="yes-btn" class="btn btn-primary" aria-label="Yes">Yes</button>
+          <button id="no-btn" class="btn btn-ghost" aria-label="No">No</button>
+        </div>
+        <div id="final-status" class="final-status" aria-live="polite"></div>
+      </div>
+      <div class="lock-overlay" aria-hidden="true">
+        <div class="lock-card">Locked — finish previous quest</div>
+      </div>
+    </section>
+
+    <section id="yay" class="chapter yay" data-step="9">
+      <div class="chapter-inner">
+        <div class="chapter-header">
+          <p class="eyebrow">Celebration</p>
+          <h2>Yay! 💖</h2>
+          <p class="subtitle">Officially yours, forever and always.</p>
+        </div>
+        <div class="yay-card">
+          <p>Thank you for being my Valentine, <span id="yay-name">My Love</span>.</p>
+          <div class="yay-summary">
+            <h3>Quest Recap</h3>
+            <ul id="game-states" class="summary-list" aria-live="polite"></ul>
+            <h3>Your Date Plan</h3>
+            <ul id="date-summary" class="summary-list" aria-live="polite"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="lock-overlay" aria-hidden="true">
+        <div class="lock-card">Locked — finish previous quest</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="note-modal" class="modal" role="dialog" aria-modal="true" aria-label="Love note" hidden>
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-card">
+      <button id="close-note" class="btn btn-ghost close" aria-label="Close love note">Close</button>
+      <div class="note-content">
+        <div class="envelope"></div>
+        <p id="note-text" class="note-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
